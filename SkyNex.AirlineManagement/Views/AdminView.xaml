@@ -1,0 +1,466 @@
+<UserControl x:Class="SkyNex.AirlineManagement.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:SkyNex.AirlineManagement.Views"
+             Background="{DynamicResource AppCanvasBrush}">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="InputBrush" Color="{StaticResource SurfaceColor}"/>
+
+        <Style x:Key="AdminInput" TargetType="TextBox" BasedOn="{StaticResource InputFieldBase}">
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource AccentCyanBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AdminButton" TargetType="Button" BasedOn="{StaticResource PrimaryActionButton}">
+            <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="AdminSecondaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryActionButton}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+        </Style>
+
+        <Style TargetType="DataGrid" BasedOn="{StaticResource DataTableBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="RowBackground" Value="#FFFFFF"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F9FC"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E5EBF1"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DataTableHeaderBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="11,12"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        </Style>
+
+        <Style TargetType="DataGridCell" BasedOn="{StaticResource DataTableCellBase}">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="26">
+
+            <!-- HEADER -->
+            <Grid Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="Admin &amp; System Settings"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="27"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Manage system users and review application information."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="13"
+                               Margin="0,7,0,0"/>
+                </StackPanel>
+
+                <Border Background="{DynamicResource InfoSurfaceBrush}"
+                        CornerRadius="15"
+                        Padding="13,7"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="● ADMINISTRATION"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               FontSize="10"
+                               FontWeight="Bold"/>
+                </Border>
+            </Grid>
+
+            <!-- STATISTICS -->
+            <UniformGrid Columns="4" Margin="0,0,0,20" layout:ResponsiveStatGrid.IsEnabled="True">
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="REGISTERED USERS"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="TotalUsersText"
+                                   Text="0"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="All user accounts"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{DynamicResource SuccessBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="ACTIVE USERS"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="ActiveUsersText"
+                                   Text="0"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="Enabled accounts"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{DynamicResource WarningBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="INACTIVE USERS"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="InactiveUsersText"
+                                   Text="0"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="Disabled accounts"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17">
+                    <StackPanel>
+                        <TextBlock Text="AIRCRAFT RECORDS"
+                                   Foreground="{DynamicResource AccentSkyBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="AircraftCountText"
+                                   Text="0"
+                                   Foreground="{DynamicResource AccentSkyBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="Fleet database records"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Grid Margin="0,0,0,22" layout:ResponsiveWorkspace.IsEnabled="True"><Grid.ColumnDefinitions><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="0,0,0,20">
+
+                <StackPanel>
+                    <TextBlock Text="Registered Users"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="16"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="Select a user to edit their profile or account status."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,5,0,15"/>
+
+                    <TextBox x:Name="SearchInput"
+                             Style="{StaticResource AdminInput}"
+                             Height="38"
+                             Margin="0,0,0,14"
+                             VerticalContentAlignment="Center"
+                             TextChanged="SearchInput_TextChanged"
+                             ToolTip="Search by name or email"/>
+
+                    <DataGrid x:Name="UsersDataGrid"
+                              MinHeight="180"
+                              MaxHeight="350"
+                              SelectionChanged="UsersDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Id}"
+                                                Width="65"/>
+                            <DataGridTextColumn Header="FULL NAME"
+                                                Binding="{Binding FullName}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="SIGN-IN"
+                                                Binding="{Binding AuthProvider}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="EMAIL"
+                                                Binding="{Binding Email}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="ROLE"
+                                                Binding="{Binding Role}"
+                                                Width="150"/>
+                            <DataGridTextColumn Header="ACTIVE"
+                                                Binding="{Binding IsActive}"
+                                                Width="85"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock x:Name="EmptyUsersText"
+                               Text="No user accounts found."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="12"
+                               TextAlignment="Center"
+                               Margin="0,14,0,0"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="0,0,0,20">
+
+                <StackPanel>
+                    <TextBlock Text="User Account Management"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="16"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="Create or update user profile details and permissions."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,5,0,17"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="FULL NAME"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,0,0,7"/>
+                            <TextBox x:Name="FullNameInput"
+                                     Style="{StaticResource AdminInput}"
+                                     Height="38"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="EMAIL ADDRESS"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,0,0,7"/>
+                            <TextBox x:Name="EmailInput"
+                                     Style="{StaticResource AdminInput}"
+                                     Height="38"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="SYSTEM ROLE"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,0,0,7"/>
+                            <ComboBox x:Name="RoleInput"
+                                      Height="38"
+                                      SelectedIndex="2"
+                                      Background="{DynamicResource SurfaceBrush}"
+                                      Foreground="{DynamicResource PrimaryTextBrush}"
+                                      BorderBrush="{DynamicResource BorderBrush}"
+                                      Padding="7">
+                                <ComboBoxItem Content="Administrator"/>
+                                <ComboBoxItem Content="Operations Manager"/>
+                                <ComboBoxItem Content="Staff"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="ACCOUNT STATUS"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,0,0,7"/>
+                            <ComboBox x:Name="AccountStatusInput"
+                                      Height="38"
+                                      SelectedIndex="0"
+                                      Background="{DynamicResource SurfaceBrush}"
+                                      Foreground="{DynamicResource PrimaryTextBrush}"
+                                      BorderBrush="{DynamicResource BorderBrush}"
+                                      Padding="7">
+                                <ComboBoxItem Content="Active"/>
+                                <ComboBoxItem Content="Inactive"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="PASSWORD (10+ CHARACTERS; LEAVE BLANK TO KEEP CURRENT)"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" FontSize="10" Margin="0,0,0,7"/>
+                            <PasswordBox x:Name="PasswordInput" Height="38" Padding="8"
+                                         Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource PrimaryTextBrush}"
+                                         BorderBrush="{DynamicResource BorderBrush}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button Content="＋  Add User"
+                                Style="{StaticResource AdminButton}"
+                                Click="AddUser_Click"/>
+                        <Button Content="Update User"
+                                Style="{StaticResource AdminButton}"
+                                Click="UpdateUser_Click"/>
+                        <Button Content="Clear"
+                                Style="{StaticResource AdminSecondaryButton}"
+                                Click="ClearForm_Click"/>
+                        <Button Content="Delete User"
+                                Background="{DynamicResource SurfaceRaisedBrush}"
+                                Foreground="{DynamicResource PrimaryTextBrush}"
+                                BorderThickness="0"
+                                Padding="15,10"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"
+                                Click="DeleteUser_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border></Grid><!-- SYSTEM INFORMATION -->
+            <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="System Information"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="16"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="Application environment and database details."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,5,0,15"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Application"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Grid.Row="0"/>
+                        <TextBlock Text="SkyNex Airline Management"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   Grid.Row="0"
+                                   Grid.Column="1"/>
+
+                        <TextBlock Text="Version"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Grid.Row="1"/>
+                        <TextBlock Text="1.0.0"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   Grid.Row="1"
+                                   Grid.Column="1"/>
+
+                        <TextBlock Text="Framework"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Grid.Row="2"/>
+                        <TextBlock Text=".NET 10 / WPF"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   Grid.Row="2"
+                                   Grid.Column="1"/>
+
+                        <TextBlock Text="Database"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Grid.Row="3"/>
+                        <TextBlock Text="SQLite"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   Grid.Row="3"
+                                   Grid.Column="1"/>
+                    </Grid>
+
+                    <TextBlock Text="Database file location"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,12,0,6"/>
+
+                    <TextBlock x:Name="DatabasePathText"
+                               Foreground="{DynamicResource AccentCyanBrush}"
+                               FontSize="11"
+                               TextWrapping="Wrap"/>
+
+                    <Button Content="Refresh System Information"
+                            Style="{StaticResource AdminSecondaryButton}"
+                            HorizontalAlignment="Left"
+                            Margin="0,16,0,0"
+                            Click="Refresh_Click"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

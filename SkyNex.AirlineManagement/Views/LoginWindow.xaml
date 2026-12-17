@@ -1,0 +1,208 @@
+<Window x:Class="SkyNex.AirlineManagement.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sign in | SkyNex Airlines"
+        Width="1060" Height="760" MinWidth="920" MinHeight="700"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        Background="{DynamicResource AppCanvasBrush}" Foreground="{DynamicResource PrimaryTextBrush}" FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentSkyBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="AuthLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.9*" MinWidth="330"/>
+                <ColumnDefinition Width="1.1*" MinWidth="500"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Brand panel -->
+            <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}">
+                <Grid ClipToBounds="True">
+                    <Ellipse Width="390" Height="390" HorizontalAlignment="Right" VerticalAlignment="Top"
+                             Margin="0,-150,-165,0" Fill="{DynamicResource SidebarRaisedBrush}" Opacity="0.8"/>
+                    <Ellipse Width="270" Height="270" HorizontalAlignment="Right" VerticalAlignment="Top"
+                             Margin="0,-90,-105,0" Stroke="{DynamicResource BorderBrush}" StrokeThickness="1" Opacity="0.8"/>
+                    <StackPanel Margin="42,42,38,36">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="42" Height="42" CornerRadius="11" Background="{DynamicResource SidebarRaisedBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <TextBlock Text="✈" Foreground="{DynamicResource AccentSkyBrush}" FontSize="21"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="12,0,0,0">
+                                <TextBlock Text="SKYNEX AIR" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="AIRLINE OPERATIONS" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="8"
+                                           FontWeight="Bold" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Width="36" Height="3" Background="{DynamicResource SurfaceRaisedBrush}" HorizontalAlignment="Left"
+                                Margin="0,73,0,21"/>
+                        <TextBlock Text="Every flight, in view."
+                                   Foreground="{DynamicResource PrimaryTextBrush}" FontSize="30" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" LineHeight="38"/>
+                        <TextBlock Text="A single workspace for the people coordinating each departure, aircraft and gate."
+                                   Foreground="{DynamicResource PrimaryTextBrush}" FontSize="13" TextWrapping="Wrap"
+                                   LineHeight="21" Margin="0,15,8,0"/>
+
+                        <Border Background="{DynamicResource SidebarRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="10" Padding="17" Margin="0,34,0,0">
+                            <StackPanel>
+                                <TextBlock Text="OPERATIONS WORKSPACE" Foreground="{DynamicResource SecondaryTextBrush}"
+                                           FontSize="9" FontWeight="Bold"/>
+                                <Border Height="1" Background="{DynamicResource SurfaceRaisedBrush}" Margin="0,14,0,13"/>
+                                <TextBlock Text="Flight schedules" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="12"/>
+                                <TextBlock Text="Fleet and gate coordination" Foreground="{DynamicResource PrimaryTextBrush}"
+                                           FontSize="12" Margin="0,10,0,0"/>
+                                <TextBlock Text="Operational alerts and reports" Foreground="{DynamicResource PrimaryTextBrush}"
+                                           FontSize="12" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Bottom" Margin="42,0,38,30">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="LOCAL WORKSPACE" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="9"
+                                       FontWeight="Bold" Margin="9,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="Your airline records are stored on this computer."
+                                   Foreground="{DynamicResource SecondaryTextBrush}" FontSize="10" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Authentication -->
+            <Grid Grid.Column="1" Background="{DynamicResource SurfaceBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="48,40,48,20">
+                    <TextBlock Text="SECURE ACCESS" Foreground="{DynamicResource AccentSkyBrush}" FontSize="9"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Welcome back" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="27"
+                               FontWeight="SemiBold" Margin="0,7,0,3"/>
+                    <TextBlock Text="Sign in to your airline operations workspace."
+                               Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12"/>
+                </StackPanel>
+
+                <TabControl x:Name="AuthTabs" Grid.Row="1" Margin="38,0,38,0"
+                            VerticalContentAlignment="Stretch">
+                    <TabItem x:Name="SignInTab" Header="Sign in">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="10,27,10,12">
+                                <TextBlock Text="Work email" Style="{StaticResource AuthLabel}"/>
+                                <TextBox x:Name="LoginEmailInput" Height="42" Margin="0,0,0,17"
+                                         Style="{StaticResource InputFieldBase}"/>
+                                <TextBlock Text="Password" Style="{StaticResource AuthLabel}"/>
+                                <PasswordBox x:Name="LoginPasswordInput" Height="42" Margin="0,0,0,19"
+                                             Style="{StaticResource PasswordFieldBase}"/>
+                                <Button Content="Sign in" Height="44" Click="SignIn_Click"
+                                        Style="{StaticResource PrimaryActionButton}"/>
+                                <Grid Margin="0,19,0,17">
+                                    <Border Height="1" Background="{DynamicResource SurfaceRaisedBrush}" VerticalAlignment="Center"/>
+                                    <Border Background="{DynamicResource SurfaceRaisedBrush}" Padding="10,0" HorizontalAlignment="Center">
+                                        <TextBlock Text="OR" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9" FontWeight="Bold"/>
+                                    </Border>
+                                </Grid>
+                                <Button x:Name="GoogleButton" Content="Continue with Google" Height="42"
+                                        Click="GoogleSignIn_Click" Style="{StaticResource SecondaryActionButton}"/>
+                                <TextBlock x:Name="LoginStatusText" TextWrapping="Wrap" Foreground="{DynamicResource DangerBrush}"
+                                           Margin="0,14,0,0" MinHeight="22"/>
+                                <TextBlock Text="Need access? Create a staff account using the staff tab."
+                                           Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,11,0,0"
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                    <TabItem x:Name="StaffTab" Header="Create staff account">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="10,21,10,12">
+                                <TextBlock Text="Staff access" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="16"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="Staff accounts receive operational access. An administrator can manage the role and account status."
+                                           Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11" TextWrapping="Wrap"
+                                           Margin="0,5,0,18"/>
+                                <TextBlock Text="Full name" Style="{StaticResource AuthLabel}"/>
+                                <TextBox x:Name="StaffNameInput" Height="40" Margin="0,0,0,15"
+                                         Style="{StaticResource InputFieldBase}"/>
+                                <TextBlock Text="Work email" Style="{StaticResource AuthLabel}"/>
+                                <TextBox x:Name="StaffEmailInput" Height="40" Margin="0,0,0,15"
+                                         Style="{StaticResource InputFieldBase}"/>
+                                <TextBlock Text="Password (10+ characters)" Style="{StaticResource AuthLabel}"/>
+                                <PasswordBox x:Name="StaffPasswordInput" Height="40" Margin="0,0,0,19"
+                                             Style="{StaticResource PasswordFieldBase}"/>
+                                <Button Content="Create staff account" Height="44" Click="CreateStaff_Click"
+                                        Style="{StaticResource PrimaryActionButton}"/>
+                                <TextBlock x:Name="StaffStatusText" TextWrapping="Wrap" Foreground="{DynamicResource DangerBrush}"
+                                           Margin="0,14,0,0" MinHeight="22"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                    <TabItem x:Name="AdminSetupTab" Header="First administrator">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="10,21,10,12">
+                                <Border Background="{DynamicResource InfoSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="12" Margin="0,0,0,18">
+                                    <TextBlock Text="One-time setup. Create the first administrator to unlock the operations workspace."
+                                               Foreground="{DynamicResource PrimaryTextBrush}" TextWrapping="Wrap" FontSize="11"/>
+                                </Border>
+                                <TextBlock Text="Administrator name" Style="{StaticResource AuthLabel}"/>
+                                <TextBox x:Name="AdminNameInput" Height="40" Margin="0,0,0,15"
+                                         Style="{StaticResource InputFieldBase}"/>
+                                <TextBlock Text="Administrator email" Style="{StaticResource AuthLabel}"/>
+                                <TextBox x:Name="AdminEmailInput" Height="40" Margin="0,0,0,15"
+                                         Style="{StaticResource InputFieldBase}"/>
+                                <TextBlock Text="Password (10+ characters)" Style="{StaticResource AuthLabel}"/>
+                                <PasswordBox x:Name="AdminPasswordInput" Height="40" Margin="0,0,0,19"
+                                             Style="{StaticResource PasswordFieldBase}"/>
+                                <Button Content="Create first administrator" Height="44" Click="CreateAdmin_Click"
+                                        Style="{StaticResource PrimaryActionButton}"/>
+                                <TextBlock x:Name="AdminStatusText" TextWrapping="Wrap" Foreground="{DynamicResource DangerBrush}"
+                                           Margin="0,14,0,0" MinHeight="22"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+
+                <TextBlock Grid.Row="2" Text="SkyNex Airline Management  ·  Local account data"
+                           Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9" Margin="48,17,48,22"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

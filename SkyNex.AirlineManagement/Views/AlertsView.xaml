@@ -1,0 +1,384 @@
+<UserControl x:Class="SkyNex.AirlineManagement.Views.AlertsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:SkyNex.AirlineManagement.Views"
+             Background="{DynamicResource AppCanvasBrush}">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="InputBrush" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource SecondaryTextColor}"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentCyanColor}"/>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style x:Key="InputBox" TargetType="TextBox" BasedOn="{StaticResource InputFieldBase}">
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="11,9"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource AccentCyanBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource SelectionFieldBase}">
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button" BasedOn="{StaticResource PrimaryActionButton}">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryActionButton}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+        </Style>
+
+        <Style TargetType="DataGrid" BasedOn="{StaticResource DataTableBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="RowBackground" Value="#FFFFFF"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F9FC"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E5EBF1"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="RowHeight" Value="42"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DataTableHeaderBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,13"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        </Style>
+
+        <Style TargetType="DataGridCell" BasedOn="{StaticResource DataTableCellBase}">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="26">
+
+            <!-- PAGE HEADER -->
+            <Grid Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="Alerts &amp; Operations"
+                               FontSize="27"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Monitor operational incidents and manage airline alerts."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="13"
+                               Margin="0,7,0,0"/>
+                </StackPanel>
+
+                <Border Background="{DynamicResource InfoSurfaceBrush}"
+                        CornerRadius="15"
+                        Padding="13,7"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="● OPERATIONS MONITORING"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               FontSize="10"
+                               FontWeight="Bold"/>
+                </Border>
+            </Grid>
+
+            <!-- STATISTICS -->
+            <UniformGrid Columns="4" Margin="0,0,0,22" layout:ResponsiveStatGrid.IsEnabled="True">
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL ALERTS"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="TotalAlertsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="All recorded incidents"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{DynamicResource DangerBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="CRITICAL ALERTS"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="CriticalAlertsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="Critical severity"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{DynamicResource WarningBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="UNRESOLVED"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="UnresolvedAlertsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="Require attention"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{DynamicResource SuccessBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="17">
+                    <StackPanel>
+                        <TextBlock Text="RESOLVED"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="ResolvedAlertsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                        <TextBlock Text="Successfully closed"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Grid Margin="0,0,0,22" layout:ResponsiveWorkspace.IsEnabled="True"><Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Margin="0,0,14,0" Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20">
+
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Alert Directory"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock Text="Review, filter and resolve operational alerts."
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="190"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="SearchInput"
+                                 Grid.Column="0"
+                                 Style="{StaticResource InputBox}"
+                                 Height="38"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="SearchInput_TextChanged"
+                                 Margin="0,0,12,0"
+                                 ToolTip="Search alert messages or severity"/>
+
+                        <ComboBox x:Name="FilterSeverityInput"
+                                  Grid.Column="1"
+                                  Style="{StaticResource ComboBoxStyle}"
+                                  Height="38"
+                                  SelectedIndex="0"
+                                  SelectionChanged="FilterSeverityInput_SelectionChanged">
+                            <ComboBoxItem Content="All Severities"/>
+                            <ComboBoxItem Content="Critical"/>
+                            <ComboBoxItem Content="High"/>
+                            <ComboBoxItem Content="Medium"/>
+                            <ComboBoxItem Content="Low"/>
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid Height="340">
+                    <DataGrid x:Name="AlertsDataGrid"
+                              MinHeight="260"
+                              MaxHeight="430"
+                              VerticalAlignment="Stretch"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              SelectionChanged="AlertsDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Id}"
+                                                Width="65"/>
+                            <DataGridTextColumn Header="SEVERITY"
+                                                Binding="{Binding Severity}"
+                                                Width="115"/>
+                            <DataGridTextColumn Header="ALERT MESSAGE"
+                                                Binding="{Binding Message}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="CREATED"
+                                                Binding="{Binding CreatedAt,
+                                                StringFormat={}{0:dd MMM yyyy HH:mm}}"
+                                                Width="155"/>
+                            <DataGridTextColumn Header="STATUS"
+                                                Binding="{Binding IsResolve
+                                                }"
+                                                Visibility="Collapsed"/>
+                            <DataGridTextColumn Header="RESOLUTION"
+                                                Binding="{Binding IsResolved,
+                                                StringFormat={}{0}}"
+                                                Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock x:Name="EmptyAlertsText"
+                               Text="No alerts found. Create an alert or change your filters."
+                               Background="{DynamicResource SurfaceRaisedBrush}" Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="12" FontWeight="SemiBold"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center" Margin="0,42,0,0"
+                               Padding="16,12" Visibility="Collapsed"
+                               IsHitTestVisible="False"/>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,17,0,0">
+                        <Button Content="Mark Resolved"
+                                Style="{StaticResource ActionButton}"
+                                Click="ResolveAlert_Click"/>
+                        <Button Content="Reopen Alert"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="ReopenAlert_Click"/>
+                        <Button Content="Delete Alert"
+                                Background="{DynamicResource SurfaceRaisedBrush}"
+                                Foreground="{DynamicResource PrimaryTextBrush}"
+                                BorderThickness="0"
+                                Padding="15,10"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"
+                                Click="DeleteAlert_Click"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Select an alert in the table to manage its status."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,13,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="14,0,0,0">
+
+                <StackPanel>
+                    <TextBlock Text="Create Operational Alert"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="16"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="Record a new incident or operational notification."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,5,0,17"/>
+
+                    <TextBlock Text="SEVERITY" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="SeverityInput"
+                              Style="{StaticResource ComboBoxStyle}"
+                              Height="39" SelectedIndex="2">
+                        <ComboBoxItem Content="Critical"/>
+                        <ComboBoxItem Content="High"/>
+                        <ComboBoxItem Content="Medium"/>
+                        <ComboBoxItem Content="Low"/>
+                    </ComboBox>
+
+                    <TextBlock Text="ALERT MESSAGE" Style="{StaticResource FieldLabel}"
+                               Margin="0,7,0,7"/>
+                    <TextBox x:Name="MessageInput" Style="{StaticResource InputBox}"
+                             Height="88" AcceptsReturn="True" TextWrapping="Wrap"
+                             VerticalContentAlignment="Top" MaxLength="500"
+                             ToolTip="Describe the operational issue"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,17,0,0">
+                        <Button Content="＋  Create Alert"
+                                Style="{StaticResource ActionButton}"
+                                Click="AddAlert_Click"/>
+                        <Button Content="Clear"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="ClearForm_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border></Grid></StackPanel>
+    </ScrollViewer>
+</UserControl>

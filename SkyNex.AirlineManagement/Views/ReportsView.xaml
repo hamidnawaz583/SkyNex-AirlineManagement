@@ -1,0 +1,475 @@
+<UserControl x:Class="SkyNex.AirlineManagement.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:SkyNex.AirlineManagement.Views"
+             Background="{DynamicResource AppCanvasBrush}">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource SecondaryTextColor}"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentCyanColor}"/>
+
+        <Style x:Key="ReportCard" TargetType="Border" BasedOn="{StaticResource SurfaceCard}">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <Style x:Key="ReportButton" TargetType="Button" BasedOn="{StaticResource PrimaryActionButton}">
+            <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="DataGrid" BasedOn="{StaticResource DataTableBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="RowBackground" Value="#FFFFFF"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F9FC"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E5EBF1"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DataTableHeaderBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="11,12"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        </Style>
+
+        <Style TargetType="DataGridCell" BasedOn="{StaticResource DataTableCellBase}">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="26">
+
+            <!-- HEADER -->
+            <Grid Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="Reports &amp; Analytics"
+                               FontSize="27"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+                    <TextBlock Text="Analyze flight activity and review operational performance."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="13"
+                               Margin="0,7,0,0"/>
+                </StackPanel>
+
+                <Border Background="{DynamicResource InfoSurfaceBrush}"
+                        CornerRadius="15"
+                        Padding="13,7"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="● ANALYTICS CENTER"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               FontSize="10"
+                               FontWeight="Bold"/>
+                </Border>
+            </Grid>
+
+            <!-- FILTER BAR -->
+            <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="17"
+                    Margin="0,0,0,20">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="190"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="REPORTING PERIOD"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Choose the time range for your report."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <ComboBox x:Name="PeriodInput"
+                              Grid.Column="1"
+                              Height="39"
+                              VerticalContentAlignment="Center"
+                              Background="{DynamicResource SurfaceBrush}"
+                              Foreground="{DynamicResource PrimaryTextBrush}"
+                              BorderBrush="{DynamicResource BorderBrush}"
+                              SelectionChanged="PeriodInput_SelectionChanged"
+                              SelectedIndex="3">
+                        <ComboBoxItem Content="Today"/>
+                        <ComboBoxItem Content="Last 7 Days"/>
+                        <ComboBoxItem Content="Last 30 Days"/>
+                        <ComboBoxItem Content="All Time"/>
+                    </ComboBox>
+
+                    <Button Grid.Column="2"
+                            Content="↻  Refresh Report"
+                            Style="{StaticResource ReportButton}"
+                            Margin="12,0,0,0"
+                            Click="RefreshReport_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- KPI CARDS -->
+            <UniformGrid Columns="4" Margin="0,0,0,20" layout:ResponsiveStatGrid.IsEnabled="True">
+
+                <Border Style="{StaticResource ReportCard}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL FLIGHTS"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="TotalFlightsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="Flights in selected period"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ReportCard}">
+                    <StackPanel>
+                        <TextBlock Text="COMPLETED"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="CompletedFlightsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="Successfully completed"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ReportCard}">
+                    <StackPanel>
+                        <TextBlock Text="DELAYED"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="DelayedFlightsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="Delayed operations"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ReportCard}">
+                    <StackPanel>
+                        <TextBlock Text="CANCELLED"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="CancelledFlightsText"
+                                   Text="0"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="Cancelled operations"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <!-- PERFORMANCE SUMMARY -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- STATUS CHART -->
+                <Border Style="{StaticResource SurfaceCard}" Grid.Column="0"
+                        Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="20"
+                        Margin="0,0,10,0">
+
+                    <StackPanel>
+                        <TextBlock Text="Flight Status Distribution"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="Breakdown of flights by operational status."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   Margin="0,5,0,20"/>
+
+                        <ItemsControl x:Name="StatusChart">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,17">
+                                        <Grid Margin="0,0,0,7">
+                                            <TextBlock Text="{Binding Label}"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding Count}"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                                       FontSize="12"
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Right"/>
+                                        </Grid>
+
+                                        <Border Background="{DynamicResource SurfaceRaisedBrush}"
+                                                Height="9"
+                                                CornerRadius="5">
+                                            <Border Background="{Binding BarBrush}"
+                                                    Width="{Binding BarWidth}"
+                                                    HorizontalAlignment="Left"
+                                                    CornerRadius="5"/>
+                                        </Border>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="StatusChartEmptyText"
+                                   Text="No flight data available for this period."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="12"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ROUTE CHART -->
+                <Border Style="{StaticResource SurfaceCard}" Grid.Column="1"
+                        Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="20"
+                        Margin="10,0,0,0">
+
+                    <StackPanel>
+                        <TextBlock Text="Popular Flight Routes"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="Routes with the highest flight activity."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   Margin="0,5,0,20"/>
+
+                        <ItemsControl x:Name="RouteChart">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,17">
+                                        <Grid Margin="0,0,0,7">
+                                            <TextBlock Text="{Binding Label}"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding Count}"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                                       FontSize="12"
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Right"/>
+                                        </Grid>
+
+                                        <Border Background="{DynamicResource SurfaceRaisedBrush}"
+                                                Height="9"
+                                                CornerRadius="5">
+                                            <Border Background="{DynamicResource SurfaceRaisedBrush}"
+                                                    Width="{Binding BarWidth}"
+                                                    HorizontalAlignment="Left"
+                                                    CornerRadius="5"/>
+                                        </Border>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="RouteChartEmptyText"
+                                   Text="No route data available for this period."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="12"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- DURATION SUMMARY -->
+            <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="0,0,0,20">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="AVERAGE FLIGHT DURATION"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="AverageDurationText"
+                                   Text="0h 0m"
+                                   Foreground="{DynamicResource AccentCyanBrush}"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="TOTAL AIRCRAFT"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="TotalAircraftText"
+                                   Text="0"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="COMPLETION RATE"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+                        <TextBlock x:Name="CompletionRateText"
+                                   Text="0%"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   Margin="0,9,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- FLIGHT REPORT TABLE -->
+            <Border Style="{StaticResource SurfaceCard}" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20">
+
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Detailed Flight Report"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock Text="Flight records included in the selected reporting period."
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <Button Content="↓  Export CSV"
+                                Style="{StaticResource ReportButton}"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Click="ExportCsv_Click"/>
+                    </Grid>
+
+                    <DataGrid x:Name="ReportsDataGrid"
+                              MinHeight="250"
+                              MaxHeight="430">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="FLIGHT"
+                                                Binding="{Binding FlightNumber}"
+                                                Width="100"/>
+
+                            <DataGridTextColumn Header="ORIGIN"
+                                                Binding="{Binding Origin}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="DESTINATION"
+                                                Binding="{Binding Destination}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="DEPARTURE"
+                                                Binding="{Binding Departure}"
+                                                Width="155"/>
+
+                            <DataGridTextColumn Header="ARRIVAL"
+                                                Binding="{Binding Arrival}"
+                                                Width="155"/>
+
+                            <DataGridTextColumn Header="DURATION"
+                                                Binding="{Binding Duration}"
+                                                Width="95"/>
+
+                            <DataGridTextColumn Header="STATUS"
+                                                Binding="{Binding Status}"
+                                                Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock x:Name="ReportEmptyText"
+                               Text="No flights found for the selected period."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="12"
+                               TextAlignment="Center"
+                               Margin="0,15,0,0"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="SkyNex Airlines | Operational Analytics"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       FontSize="10"
+                       HorizontalAlignment="Right"
+                       Margin="0,18,0,0"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

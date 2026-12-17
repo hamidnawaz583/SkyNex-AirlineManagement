@@ -1,0 +1,384 @@
+<UserControl x:Class="SkyNex.AirlineManagement.Views.ScheduleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:SkyNex.AirlineManagement.Views"
+             Background="{DynamicResource AppCanvasBrush}">
+
+    <UserControl.Resources>
+
+        <SolidColorBrush x:Key="Panel" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="PanelLight" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="Line" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="Muted" Color="{StaticResource SecondaryTextColor}"/>
+        <SolidColorBrush x:Key="Cyan" Color="{StaticResource AccentSkyColor}"/>
+
+        <Style TargetType="TextBox" BasedOn="{StaticResource InputFieldBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource AccentCyanBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource SelectionFieldBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" BasedOn="{StaticResource ActionButtonBase}">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Margin" Value="0,0,9,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style TargetType="DataGrid" BasedOn="{StaticResource DataTableBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="#FFFFFF"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F9FC"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E5EBF1"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="RowHeight" Value="43"/>
+            <Setter Property="ColumnHeaderHeight" Value="42"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DataTableHeaderBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+
+            <!-- HEADER -->
+            <Grid Margin="0,0,0,25">
+                <StackPanel>
+                    <TextBlock Text="Flight Scheduling"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="29"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Schedule coordination • Aircraft allocation • Departure planning"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="13"
+                               Margin="0,7,0,0"/>
+                </StackPanel>
+
+                <Border Background="{DynamicResource SurfaceRaisedBrush}"
+                        CornerRadius="15"
+                        Padding="13,8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="● SCHEDULING CENTER"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               FontSize="11"
+                               FontWeight="Bold"/>
+                </Border>
+            </Grid>
+
+            <!-- KPI CARDS -->
+            <UniformGrid Columns="4" Margin="0,0,0,22" layout:ResponsiveStatGrid.IsEnabled="True">
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="10"
+                        Padding="16" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL SCHEDULES"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10" FontWeight="Bold"/>
+                        <TextBlock x:Name="TotalSchedulesText"
+                                   Text="0" Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="27" FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="10"
+                        Padding="16" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="UPCOMING"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10" FontWeight="Bold"/>
+                        <TextBlock x:Name="UpcomingSchedulesText"
+                                   Text="0" Foreground="{DynamicResource AccentSkyBrush}"
+                                   FontSize="27" FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="10"
+                        Padding="16" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="DELAYED"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10" FontWeight="Bold"/>
+                        <TextBlock x:Name="DelayedSchedulesText"
+                                   Text="0" Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="27" FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="10"
+                        Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="CANCELLED"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10" FontWeight="Bold"/>
+                        <TextBlock x:Name="CancelledSchedulesText"
+                                   Text="0" Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="27" FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Grid Margin="0,0,0,22" layout:ResponsiveWorkspace.IsEnabled="True"><Grid.ColumnDefinitions><ColumnDefinition Width="1.8*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Margin="0,0,14,0" Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Flight Timetable"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="19"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Centralized overview of scheduled flight movements"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <TextBox x:Name="SearchInput"
+                                 Grid.Column="1"
+                                 Width="250"
+                                 Height="36"
+                                 Margin="0"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Center"
+                                 TextChanged="SearchInput_TextChanged"
+                                 ToolTip="Search flight or route"/>
+                    </Grid>
+
+                    <Grid Height="340">
+                    <DataGrid x:Name="ScheduleDataGrid"
+                              IsReadOnly="True"
+                              VerticalAlignment="Stretch"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              SelectionChanged="ScheduleDataGrid_SelectionChanged">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="FLIGHT"
+                                                Binding="{Binding FlightNumber}"
+                                                Width="90"/>
+
+                            <DataGridTemplateColumn Header="ROUTE" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Origin}" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                            <TextBlock Text="  →  " Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                            <TextBlock Text="{Binding Destination}" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="DEPARTURE"
+                                                Binding="{Binding DepartureTime, StringFormat={}{0:dd MMM yyyy HH:mm}}"
+                                                Width="145"/>
+
+                            <DataGridTextColumn Header="ARRIVAL"
+                                                Binding="{Binding ArrivalTime, StringFormat={}{0:dd MMM yyyy HH:mm}}"
+                                                Width="145"/>
+
+                            <DataGridTextColumn Header="AIRCRAFT"
+                                                Binding="{Binding AircraftRegistration}"
+                                                Width="110"/>
+
+                            <DataGridTextColumn Header="STATUS"
+                                                Binding="{Binding Status}"
+                                                Width="90"/>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Border x:Name="ScheduleEmptyState" Margin="0,42,0,0" Background="{DynamicResource SurfaceRaisedBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0"
+                            Visibility="Collapsed" IsHitTestVisible="False">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource InfoSurfaceBrush}"
+                                    HorizontalAlignment="Center" Margin="0,0,0,10">
+                                <TextBlock Text="◷" Foreground="{DynamicResource AccentSkyBrush}" FontSize="20"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="No scheduled flights yet" Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="13" FontWeight="SemiBold" TextAlignment="Center"/>
+                            <TextBlock Text="Create a schedule using the panel beside this table."
+                                       Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11" Margin="0,5,0,0"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    </Grid>
+
+                    <TextBlock Text="Select a schedule to update or delete it."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,12,0,0"/>
+
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="22"
+                    Margin="14,0,0,0">
+
+                <StackPanel>
+
+                    <Grid Margin="0,0,0,18">
+                        <StackPanel>
+                            <TextBlock Text="Create Flight Schedule"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="18"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Configure flight routes and aircraft assignments"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <Border Background="{DynamicResource InfoSurfaceBrush}"
+                                CornerRadius="7"
+                                Padding="10,6"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="NEW SCHEDULE"
+                                       Foreground="{DynamicResource AccentSkyBrush}"
+                                       FontSize="10"
+                                       FontWeight="Bold"/>
+                        </Border>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                            <TextBlock Text="Flight Number"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBox x:Name="FlightNumberInput"
+                                     ToolTip="Example: SN101"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,15,0">
+                            <TextBlock Text="Origin"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBox x:Name="OriginInput"
+                                     ToolTip="Example: Lahore"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="0" Grid.Row="1">
+                            <TextBlock Text="Destination"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBox x:Name="DestinationInput"
+                                     ToolTip="Example: Karachi"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="0" Grid.Row="2"
+                                    Margin="0,0,15,0">
+                            <TextBlock Text="Departure Date &amp; Time"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBox x:Name="DepartureInput"
+                                     ToolTip="2026-12-15 09:30"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Grid.Row="2"
+                                    Margin="0,0,15,0">
+                            <TextBlock Text="Arrival Date &amp; Time"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBox x:Name="ArrivalInput"
+                                     ToolTip="2026-12-15 11:30"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Grid.Row="1">
+                            <TextBlock Text="Aircraft Registration"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBox x:Name="AircraftInput"
+                                     ToolTip="Example: AP-BMX"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="＋ Create Schedule"
+                                Background="{DynamicResource AccentGradientBrush}"
+                                Click="AddSchedule_Click"/>
+
+                        <Button Content="Update Schedule"
+                                Background="{DynamicResource AccentGradientBrush}"
+                                Click="UpdateSchedule_Click"/>
+
+                        <Button Content="Delete Schedule"
+                                Background="{DynamicResource DangerSurfaceBrush}"
+                                Click="DeleteSchedule_Click"/>
+
+                        <Button Content="Clear"
+                                Background="{DynamicResource SurfaceRaisedBrush}"
+                                Click="ClearForm_Click"/>
+                    </WrapPanel>
+
+                </StackPanel>
+            </Border></Grid></StackPanel>
+    </ScrollViewer>
+</UserControl>

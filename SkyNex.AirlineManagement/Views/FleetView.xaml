@@ -1,0 +1,354 @@
+<UserControl x:Class="SkyNex.AirlineManagement.Views.FleetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:SkyNex.AirlineManagement.Views"
+             Background="{DynamicResource AppCanvasBrush}">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+
+        <Style TargetType="TextBox" BasedOn="{StaticResource InputFieldBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource AccentCyanBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource SelectionFieldBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" BasedOn="{StaticResource ActionButtonBase}">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style TargetType="DataGrid" BasedOn="{StaticResource DataTableBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="#FFFFFF"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F9FC"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E5EBF1"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="RowHeight" Value="44"/>
+            <Setter Property="ColumnHeaderHeight" Value="42"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DataTableHeaderBase}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+
+            <!-- HEADER -->
+            <Grid Margin="0,0,0,25">
+                <StackPanel>
+                    <TextBlock Text="Fleet Management"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+                    <TextBlock Text="Manage aircraft records, fleet availability and operational capacity."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="13"
+                               Margin="0,7,0,0"/>
+                </StackPanel>
+
+                <Border Background="{DynamicResource SuccessSurfaceBrush}"
+                        CornerRadius="15"
+                        Padding="13,7"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="● FLEET OPERATIONS"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               FontWeight="Bold"
+                               FontSize="11"/>
+                </Border>
+            </Grid>
+
+            <!-- STATISTICS -->
+            <UniformGrid Columns="3" Margin="0,0,0,22" layout:ResponsiveStatGrid.IsEnabled="True">
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        Padding="18"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL AIRCRAFT"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock x:Name="TotalAircraftText"
+                                   Text="0"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        Padding="18"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="AVAILABLE"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock x:Name="AvailableAircraftText"
+                                   Text="0"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="MAINTENANCE"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock x:Name="MaintenanceAircraftText"
+                                   Text="0"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Grid Margin="0,0,0,22" layout:ResponsiveWorkspace.IsEnabled="True"><Grid.ColumnDefinitions><ColumnDefinition Width="1.8*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Margin="0,0,14,0" Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel>
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Aircraft Fleet"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBox x:Name="SearchInput"
+                                 Grid.Column="1"
+                                 Width="260"
+                                 Height="36"
+                                 Margin="0"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Center"
+                                 TextChanged="SearchInput_TextChanged"
+                                 ToolTip="Search registration, model or manufacturer"/>
+                    </Grid>
+
+                    <Grid Height="340">
+                    <DataGrid x:Name="AircraftDataGrid"
+                              IsReadOnly="True"
+                              VerticalAlignment="Stretch"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              SelectionChanged="AircraftDataGrid_SelectionChanged">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="REGISTRATION"
+                                                Binding="{Binding Registration}"
+                                                Width="115"/>
+
+                            <DataGridTextColumn Header="AIRCRAFT MODEL"
+                                                Binding="{Binding Model}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="MANUFACTURER"
+                                                Binding="{Binding Manufacturer}"
+                                                Width="145"/>
+
+                            <DataGridTextColumn Header="CAPACITY"
+                                                Binding="{Binding Capacity}"
+                                                Width="90"/>
+
+                            <DataGridTextColumn Header="STATUS"
+                                                Binding="{Binding Status}"
+                                                Width="110"/>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Border x:Name="AircraftEmptyState" Margin="0,42,0,0" Background="{DynamicResource SurfaceRaisedBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0"
+                            Visibility="Collapsed" IsHitTestVisible="False">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource InfoSurfaceBrush}"
+                                    HorizontalAlignment="Center" Margin="0,0,0,10">
+                                <TextBlock Text="✈" Foreground="{DynamicResource AccentSkyBrush}" FontSize="20"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="No aircraft in the fleet yet" Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="13" FontWeight="SemiBold" TextAlignment="Center"/>
+                            <TextBlock Text="Add an aircraft using the information panel."
+                                       Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11" Margin="0,5,0,0"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    </Grid>
+
+                    <TextBlock Text="Select an aircraft from the table to edit or delete its information."
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="11"
+                               Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource SurfaceCard}" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="22"
+                    Margin="14,0,0,0">
+
+                <StackPanel>
+                    <TextBlock Text="Aircraft Information"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="0,0,0,18"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+                        <StackPanel Grid.Column="0"
+                                    Grid.Row="0"
+                                    Margin="0,0,15,0">
+                            <TextBlock Text="Aircraft Registration"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                            <TextBox x:Name="RegistrationInput"
+                                     ToolTip="Example: AP-BMX"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Grid.Row="0"
+                                    Margin="0,0,15,0">
+                            <TextBlock Text="Aircraft Model"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                            <TextBox x:Name="ModelInput"
+                                     ToolTip="Example: Boeing 777-300ER"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="0"
+                                    Grid.Row="1">
+                            <TextBlock Text="Manufacturer"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                            <TextBox x:Name="ManufacturerInput"
+                                     ToolTip="Example: Boeing"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="0"
+                                    Grid.Row="2"
+                                    Margin="0,0,15,0">
+                            <TextBlock Text="Seating Capacity"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                            <TextBox x:Name="CapacityInput"
+                                     ToolTip="Example: 350"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Grid.Row="2"
+                                    Margin="0,0,15,0">
+                            <TextBlock Text="Aircraft Status"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                            <ComboBox x:Name="StatusInput"
+                                      SelectedIndex="0">
+                                <ComboBoxItem Content="Available"/>
+                                <ComboBoxItem Content="In Service"/>
+                                <ComboBoxItem Content="Maintenance"/>
+                                <ComboBoxItem Content="Grounded"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                    </Grid>
+
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="＋ Add Aircraft"
+                                Background="{DynamicResource AccentGradientBrush}"
+                                Click="AddAircraft_Click"/>
+
+                        <Button Content="Update Aircraft"
+                                Background="{DynamicResource AccentGradientBrush}"
+                                Click="UpdateAircraft_Click"/>
+
+                        <Button Content="Delete Aircraft"
+                                Background="{DynamicResource DangerSurfaceBrush}"
+                                Click="DeleteAircraft_Click"/>
+
+                        <Button Content="Clear Form"
+                                Background="{DynamicResource SurfaceRaisedBrush}"
+                                Click="ClearForm_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border></Grid></StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,472 @@
+<UserControl x:Class="SkyNex.AirlineManagement.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mapsui="clr-namespace:Mapsui.UI.Wpf;assembly=Mapsui.UI.Wpf"
+             xmlns:layout="clr-namespace:SkyNex.AirlineManagement.Views"
+             Background="{DynamicResource AppCanvasBrush}">
+
+    <UserControl.Resources>
+
+        <SolidColorBrush x:Key="PanelBackground" Color="{StaticResource SurfaceColor}"/>
+        <SolidColorBrush x:Key="SecondaryText" Color="{StaticResource SecondaryTextColor}"/>
+        <SolidColorBrush x:Key="PrimaryText" Color="{StaticResource PrimaryTextColor}"/>
+        <SolidColorBrush x:Key="BorderColor" Color="{StaticResource BorderColor}"/>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="StatCard" TargetType="Border" BasedOn="{StaticResource SurfaceCard}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <Style x:Key="StatLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="StatValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,8,0,3"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Flight Operations Center"
+                           FontSize="23"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+                <TextBlock Text="Airline operational overview and real-time monitoring"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+
+                <TextBlock Text="OPERATIONS STATUS"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           FontSize="9"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Right"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,5,0,0">
+
+                    <Ellipse Width="8"
+                             Height="8"
+                             Fill="{DynamicResource SuccessBrush}"
+                             VerticalAlignment="Center"/>
+
+                    <TextBlock Text="SYSTEM ONLINE"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Margin="7,0,0,0"/>
+
+                    <Button Content="↻ Refresh" Click="Refresh_Click"
+                            Margin="13,-7,0,0" Padding="8,4"
+                            Background="{DynamicResource SurfaceRaisedBrush}" Foreground="{DynamicResource PrimaryTextBrush}"
+                            BorderThickness="0" Cursor="Hand" FontSize="10"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- STATISTICS -->
+        <UniformGrid Grid.Row="1"
+                     layout:ResponsiveStatGrid.IsEnabled="True"
+                     Columns="4"
+                     Margin="0,0,0,20">
+
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="TOTAL FLIGHTS"
+                               Style="{StaticResource StatLabel}"/>
+
+                    <TextBlock x:Name="TotalFlightsText"
+                               Text="00"
+                               Style="{StaticResource StatValue}"/>
+
+                    <TextBlock Text="Registered flight schedules"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="10"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="ACTIVE FLIGHTS"
+                               Style="{StaticResource StatLabel}"/>
+
+                    <TextBlock x:Name="ActiveFlightsText"
+                               Text="00"
+                               Style="{StaticResource StatValue}"
+                               Foreground="{DynamicResource AccentSkyBrush}"/>
+
+                    <TextBlock Text="Currently operating"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="10"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="DELAYED FLIGHTS"
+                               Style="{StaticResource StatLabel}"/>
+
+                    <TextBlock x:Name="DelayedFlightsText"
+                               Text="00"
+                               Style="{StaticResource StatValue}"
+                               Foreground="{DynamicResource WarningBrush}"/>
+
+                    <TextBlock Text="Requiring attention"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="10"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource StatCard}">
+                <StackPanel>
+                    <TextBlock Text="TOTAL AIRCRAFT"
+                               Style="{StaticResource StatLabel}"/>
+
+                    <TextBlock x:Name="TotalAircraftText"
+                               Text="00"
+                               Style="{StaticResource StatValue}"
+                               Foreground="{DynamicResource SuccessBrush}"/>
+
+                    <TextBlock Text="Registered fleet"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="10"/>
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+        <Border Style="{StaticResource SurfaceCard}" x:Name="AdminOverviewPanel" Grid.Row="2"
+                Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                CornerRadius="8" Padding="13" Margin="0,0,0,14" Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="ADMIN CONTROL SNAPSHOT" Foreground="{DynamicResource AccentSkyBrush}" FontSize="9" FontWeight="Bold"/>
+                    <TextBlock Text="Account and service health" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="11" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <TextBlock Text="ACTIVE STAFF ACCOUNTS" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="ActiveUsersText" Text="0" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="18" FontWeight="Bold" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                    <TextBlock Text="OPEN ALERTS" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="OpenAlertsText" Text="0" Foreground="{DynamicResource WarningBrush}" FontSize="18" FontWeight="Bold" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="3">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.8*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- MAP PANEL -->
+            <Border Style="{StaticResource SurfaceCard}" Grid.Column="0"
+                    Background="{StaticResource PanelBackground}"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,14,0">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="3,3,3,12">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="GLOBAL FLIGHT MAP"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Text="Geographical operations overview"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="10"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource SurfaceRaisedBrush}"
+                                CornerRadius="4"
+                                Padding="8,5">
+
+                            <TextBlock Text="OPENSTREETMAP"
+                                       Foreground="{DynamicResource AccentSkyBrush}"
+                                       FontSize="9"
+                                       FontWeight="Bold"/>
+
+                        </Border>
+
+                    </Grid>
+
+                    <Border Grid.Row="1"
+                            CornerRadius="5"
+                            ClipToBounds="True">
+
+                        <mapsui:MapControl x:Name="AirlineMap"/>
+
+                    </Border>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Map data © OpenStreetMap contributors"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="9"
+                               Margin="3,9,0,0"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- OPERATIONS PANEL -->
+            <Grid Grid.Column="1">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1.4*"/>
+                    <RowDefinition Height="1*"/>
+                </Grid.RowDefinitions>
+
+                <!-- UPCOMING FLIGHTS -->
+                <Border Style="{StaticResource SurfaceCard}" Grid.Row="0"
+                        Background="{StaticResource PanelBackground}"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,12">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+
+                            <TextBlock Text="UPCOMING FLIGHTS"
+                                       Style="{StaticResource SectionTitle}"/>
+
+                            <TextBlock Text="Next scheduled departures"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="10"
+                                       Margin="0,-7,0,12"/>
+
+                        </StackPanel>
+
+                        <Grid Grid.Row="1">
+
+                            <TextBlock x:Name="UpcomingFlightsEmptyText"
+                                       Text="No upcoming flights found"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       TextAlignment="Center"/>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+
+                                <ItemsControl x:Name="UpcomingFlightsPanel">
+
+                                    <ItemsControl.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <Border Background="{DynamicResource SurfaceRaisedBrush}"
+                                                    CornerRadius="6"
+                                                    Padding="10"
+                                                    Margin="0,0,0,9">
+
+                                                <StackPanel>
+
+                                                    <DockPanel>
+
+                                                        <TextBlock Text="{Binding FlightNumber}"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                                                   FontSize="12"
+                                                                   FontWeight="Bold"/>
+
+                                                        <TextBlock Text="{Binding Status}"
+                                                                   Foreground="{DynamicResource AccentSkyBrush}"
+                                                                   FontSize="10"
+                                                                   HorizontalAlignment="Right"/>
+
+                                                    </DockPanel>
+
+                                                    <TextBlock Text="{Binding Route}"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               FontSize="11"
+                                                               Margin="0,7,0,4"/>
+
+                                                    <TextBlock Text="{Binding Departure}"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               FontSize="10"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+                                        </DataTemplate>
+
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                            </ScrollViewer>
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- OPERATIONAL ALERTS -->
+                <Border Style="{StaticResource SurfaceCard}" Grid.Row="1"
+                        Background="{StaticResource PanelBackground}"
+                        CornerRadius="8"
+                        Padding="15">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+
+                            <TextBlock Text="OPERATIONAL ALERTS"
+                                       Style="{StaticResource SectionTitle}"/>
+
+                            <TextBlock Text="Unresolved operational notifications"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="10"
+                                       Margin="0,-7,0,12"/>
+
+                        </StackPanel>
+
+                        <Grid Grid.Row="1">
+
+                            <TextBlock x:Name="AlertsEmptyText"
+                                       Text="No active operational alerts"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       TextAlignment="Center"/>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+
+                                <ItemsControl x:Name="OperationalAlertsPanel">
+
+                                    <ItemsControl.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <Border Background="{DynamicResource SurfaceRaisedBrush}"
+                                                    CornerRadius="6"
+                                                    Padding="10"
+                                                    Margin="0,0,0,8">
+
+                                                <StackPanel>
+
+                                                    <DockPanel>
+
+                                                        <TextBlock Text="{Binding Severity}"
+                                                                   Foreground="{DynamicResource WarningBrush}"
+                                                                   FontSize="10"
+                                                                   FontWeight="Bold"/>
+
+                                                        <TextBlock Text="{Binding AlertTime}"
+                                                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   FontSize="9"
+                                                                   HorizontalAlignment="Right"/>
+
+                                                    </DockPanel>
+
+                                                    <TextBlock Text="{Binding Message}"
+                                                               Foreground="{DynamicResource PrimaryTextBrush}"
+                                                               FontSize="11"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,7,0,0"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+                                        </DataTemplate>
+
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                            </ScrollViewer>
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

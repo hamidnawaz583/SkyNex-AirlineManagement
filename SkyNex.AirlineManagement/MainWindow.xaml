@@ -1,0 +1,224 @@
+<Window x:Class="SkyNex.AirlineManagement.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SkyNex Airlines | Operations Control"
+        Width="1280" Height="760" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
+        Background="{DynamicResource AppCanvasBrush}" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}"/>
+
+        <Style x:Key="NavItem" TargetType="ToggleButton">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid>
+                            <Border x:Name="NavSurface" Background="{TemplateBinding Background}"
+                                    CornerRadius="7" Padding="{TemplateBinding Padding}"/>
+                            <Border x:Name="ActiveMarker" Width="3" HorizontalAlignment="Left"
+                                    Margin="0,8,0,8" Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="2"
+                                    Visibility="Collapsed"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavSurface" Property="Background" Value="#1B2B40"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="NavSurface" Property="Background" Value="#1B3450"/>
+                                <Setter TargetName="ActiveMarker" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="NavSurface" Property="Background" Value="#24466A"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+
+        <!-- Application workspace -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="232"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Navigation -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="16,20,12,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="42"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="38" Height="38" CornerRadius="10"
+                                Background="{DynamicResource SidebarRaisedBrush}" BorderBrush="{DynamicResource AccentCyanBrush}" BorderThickness="1">
+                            <TextBlock Text="✈" Foreground="{DynamicResource AccentSkyBrush}" FontSize="20"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                            <TextBlock Text="SKYNEX AIR" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="15"
+                                       FontWeight="Bold"/>
+                            <TextBlock Text="OPERATIONS PLATFORM" Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="8" FontWeight="Bold" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="NavigationStack" Margin="9,0,9,12">
+                            <TextBlock Text="WORKSPACE" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9"
+                                       FontWeight="Bold" Margin="12,0,0,7"/>
+                            <ToggleButton Content="Overview" Tag="Dashboard" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+
+                            <TextBlock Text="FLIGHT OPERATIONS" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9"
+                                       FontWeight="Bold" Margin="12,16,0,7"/>
+                            <ToggleButton Content="Flights" Tag="Flights" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+                            <ToggleButton Content="Fleet" Tag="Fleet" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+                            <ToggleButton Content="Schedule" Tag="Schedule" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+                            <ToggleButton Content="Gates" Tag="Gates" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+                            <ToggleButton Content="Alerts &amp; incidents" Tag="Alerts" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+
+                            <TextBlock Text="BUSINESS INTELLIGENCE" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9"
+                                       FontWeight="Bold" Margin="12,16,0,7"/>
+                            <ToggleButton Content="Reports &amp; analytics" Tag="Reports" Click="Navigation_Click"
+                                          Style="{StaticResource NavItem}"/>
+
+                            <TextBlock Text="SYSTEM" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9"
+                                       FontWeight="Bold" Margin="12,16,0,7"/>
+                            <ToggleButton x:Name="AdminNavButton" Content="User administration"
+                                          Tag="Admin" Click="Navigation_Click" Style="{StaticResource NavItem}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0"
+                            Padding="14,12">
+                        <StackPanel>
+                            <TextBlock Text="SYSTEM STATUS" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="8"
+                                       FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}"
+                                         VerticalAlignment="Center"/>
+                                <TextBlock Text="  Application online" Foreground="{DynamicResource PrimaryTextBrush}"
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Main area -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="64"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <Grid Margin="22,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="AIRLINE OPERATIONS" Foreground="{DynamicResource PrimaryTextBrush}"
+                                       FontSize="13" FontWeight="Bold"/>
+                            <TextBlock Text="SkyNex management workspace" Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="9" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Background="{DynamicResource SuccessSurfaceBrush}" CornerRadius="5" Padding="8,6"
+                                    Margin="0,0,15,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}"
+                                             VerticalAlignment="Center"/>
+                                    <TextBlock Text="  ACTIVE" Foreground="{DynamicResource SuccessBrush}" FontSize="9"
+                                               FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource InfoSurfaceBrush}" CornerRadius="18" Width="36" Height="36">
+                                <TextBlock x:Name="UserInitialsText" Text="SN" Foreground="{DynamicResource AccentSkyBrush}"
+                                           FontWeight="Bold" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" FontSize="11"/>
+                            </Border>
+                            <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="UserNameText" Text="Administrator"
+                                           Foreground="{DynamicResource PrimaryTextBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="UserRoleText" Text="System User"
+                                           Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9"/>
+                            </StackPanel>
+                            <Button Content="Sign out" Margin="14,0,0,0" Padding="12,8"
+                                    Background="{DynamicResource SurfaceRaisedBrush}" Foreground="{DynamicResource PrimaryTextBrush}" BorderThickness="0"
+                                    Cursor="Hand" Click="Logout_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="{DynamicResource AppCanvasBrush}" Padding="18">
+                    <ContentControl x:Name="MainContent" HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"/>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+            <Grid Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="  SYSTEM READY" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="8"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="  |  DATABASE" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="8"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="SKYNEX AIRLINES  ·  v1.0" Foreground="{DynamicResource SecondaryTextBrush}"
+                           FontSize="8" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
